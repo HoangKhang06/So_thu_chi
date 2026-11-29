@@ -222,55 +222,73 @@ $monthLabel=substr($month,5,2).'/'.substr($month,0,4);
             <h1><?=$edit ? 'Chỉnh sửa giao dịch' : 'Thêm giao dịch'?></h1>
         </div>
 
+        
         <section class="panel-card form-panel">
             <form method="post" class="horiz-form">
                 <?=csrf()?>
                 <input type="hidden" name="id" value="<?=e($edit['id']??'')?>">
 
                 <div class="form-row">
-                    <label for="kind">Loại giao dịch</label>
-                    <select name="kind" id="kind">
-                        <?php foreach($labels as $k=>$label): ?>
-                        <option value="<?=$k?>" <?=($edit['kind']??'expense')===$k?'selected':''?>><?=$label?></option>
-                        <?php endforeach; ?>
-                    </select>
+                    <label for="date">Ngày giao dịch</label>
+                    <input id="date" type="date" name="date" required
+                        value="<?=e($edit['occurred_on']??date('Y-m-d'))?>">
                 </div>
 
                 <div class="form-row">
-                    <label for="amount">Số tiền</label>
-                    <input id="amount" type="number" name="amount" min="1" max="1000000000000" step="1" placeholder="120000" required value="<?=e($edit['amount']??'')?>">
+                    <label for="kind">Loại giao dịch</label>
+                    <select name="kind" id="kind">
+                        <?php foreach($labels as $k=>$label): ?>
+                        <option value="<?=$k?>" <?=($edit['kind']??'expense')===$k?'selected':''?>>
+                            <?=$label?>
+                        </option>
+                        <?php endforeach; ?>
+                    </select>
                 </div>
 
                 <div class="form-row">
                     <label for="category">Danh mục</label>
                     <select name="category" id="category">
                         <?php foreach($cats as $k=>$group): foreach($group as $code=>$label): ?>
-                        <option data-kind="<?=$k?>" value="<?=$code?>" <?=($edit['kind']??'expense')===$k && ($edit['category']??'food')===$code?'selected':''?>><?=e($label)?></option>
+                        <option data-kind="<?=$k?>" value="<?=$code?>"
+                            <?=($edit['kind']??'expense')===$k && ($edit['category']??'food')===$code?'selected':''?>>
+                            <?=e($label)?>
+                        </option>
                         <?php endforeach; endforeach; ?>
                     </select>
                 </div>
 
                 <div class="form-row">
-                    <label for="date">Ngày giao dịch</label>
-                    <input id="date" type="date" name="date" required value="<?=e($edit['occurred_on']??date('Y-m-d'))?>">
+                    <label for="amount">Số tiền (VNĐ)</label>
+                    <input id="amount" type="number" name="amount"
+                        min="1" max="1000000000000" step="1"
+                        placeholder="120000" required
+                        value="<?=e($edit['amount']??'')?>">
                 </div>
 
                 <div class="form-row">
                     <label for="note">Ghi chú</label>
-                    <input id="note" type="text" name="note" maxlength="500" placeholder="Bữa trưa" value="<?=e($edit['note']??'')?>">
+                    <input id="note" type="text" name="note"
+                        maxlength="500" placeholder="Nhập ghi chú..."
+                        value="<?=e($edit['note']??'')?>">
                 </div>
 
                 <div class="form-row">
                     <label></label>
                     <div class="form-actions">
-                        <button type="submit" name="action" value="save" class="btn-primary">LƯU GIAO DỊCH</button>
+                        <button type="submit" name="action" value="save" class="btn-primary">
+                            LƯU GIAO DỊCH
+                        </button>
+
                         <?php if($edit): ?>
-                        <a href="?month=<?=e($month)?>&amp;tab=transactions" class="btn-outline">Hủy</a>
+                        <a href="?month=<?=e($month)?>&amp;tab=transactions" class="btn-outline">
+                            Hủy
+                        </a>
                         <?php endif; ?>
                     </div>
                 </div>
             </form>
         </section>
+
 
         <?php elseif($tab==='transactions'): ?>
         <div class="page-head">
